@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartCalc Hub – Free Online Calculators (Math, Finance, Health & Date)</title>
+  <meta name="description" content="Free all-in-one online calculator suite: Percentage, BMI, Loan EMI, Age, Date Difference, Discount, and Standard Calculator. Fast, accurate, and mobile-friendly." />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --result-bg: #eff6ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 40px; }
+    header { background: #0f172a; color: #fff; padding: 24px 16px; text-align: center; }
+    header h1 { font-size: 1.7rem; margin-bottom: 6px; }
+    header p { color: #94a3b8; font-size: 0.95rem; max-width: 600px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 20px auto; padding: 0 14px; }
+    .ad-slot {
+      background: #fff; border: 1px dashed #cbd5e1; border-radius: 10px;
+      padding: 12px; text-align: center; color: #94a3b8; font-size: 0.8rem; margin: 16px 0;
+    }
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px;
+    }
+    .tab-btn {
+      background: var(--card); border: 1px solid var(--border); padding: 10px 16px;
+      border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--text);
+      transition: all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+    .calc-card {
+      background: var(--card); border-radius: 14px; padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06); display: none;
+    }
+    .calc-card.active { display: block; }
+    .calc-card h2 { font-size: 1.35rem; margin-bottom: 6px; }
+    .calc-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: #334155; }
+    .field input, .field select {
+      width: 100%; padding: 11px 12px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 1rem; outline: none;
+    }
+    .field input:focus { border-color: var(--primary); }
+    .btn-primary {
+      background: var(--primary); color: #fff; border: none; padding: 12px 20px;
+      border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; width: 100%;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .result-box {
+      margin-top: 18px; background: var(--result-bg); border-left: 4px solid var(--primary);
+      padding: 14px 16px; border-radius: 8px; font-size: 1rem; font-weight: 600;
+    }
+    /* Standard Keypad */
+    .std-display {
+      width: 100%; padding: 16px; font-size: 1.6rem; text-align: right;
+      border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; background: #f8fafc;
+    }
+    .keypad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .keypad button {
+      padding: 15px; font-size: 1.1rem; font-weight: 600; border: 1px solid var(--border);
+      border-radius: 8px; background: #fff; cursor: pointer;
+    }
+    .keypad button.op { background: #eff6ff; color: var(--primary); }
+    .keypad button.eq { background: var(--primary); color: #fff; }
+    .seo-info {
+      background: var(--card); border-radius: 14px; padding: 22px; margin-top: 24px;
+      border: 1px solid var(--border);
+    }
+    .seo-info h3 { margin-bottom: 10px; font-size: 1.15rem; }
+    .seo-info p { color: #475569; font-size: 0.92rem; margin-bottom: 10px; }
+    footer { text-align: center; margin-top: 28px; color: var(--muted); font-size: 0.85rem; }
+    footer a { color: var(--primary); text-decoration: none; margin: 0 8px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>SmartCalc Hub</h1>
+  <p>Fast, free, and accurate online calculators for everyday math, finance, health, and date planning.</p>
+</header>
+
+<div class="container">
+
+  <!-- ADSTERRA TOP BANNER SLOT -->
+  <div class="ad-slot">
+    <!-- Paste your Adsterra Banner Script Here -->
+    Advertisement Space
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('std', this)">Standard</button>
+    <button class="tab-btn" onclick="openTab('pct', this)">Percentage</button>
+    <button class="tab-btn" onclick="openTab('bmi', this)">BMI Health</button>
+    <button class="tab-btn" onclick="openTab('loan', this)">Loan & EMI</button>
+    <button class="tab-btn" onclick="openTab('age', this)">Age</button>
+    <button class="tab-btn" onclick="openTab('date', this)">Date Diff</button>
+    <button class="tab-btn" onclick="openTab('disc', this)">Discount</button>
+  </div>
+
+  <!-- 1. STANDARD CALCULATOR -->
+  <div id="std" class="calc-card active">
+    <h2>Standard Calculator</h2>
+    <p class="calc-desc">Perform quick addition, subtraction, multiplication, and division.</p>
+    <input type="text" id="stdScreen" class="std-display" readonly value="0" />
+    <div class="keypad">
+      <button class="op" onclick="clearStd()">C</button>
+      <button class="op" onclick="appendStd('(')">(</button>
+      <button class="op" onclick="appendStd(')')">)</button>
+      <button class="op" onclick="appendStd('/')">÷</button>
+      <button onclick="appendStd('7')">7</button>
+      <button onclick="appendStd('8')">8</button>
+      <button onclick="appendStd('9')">9</button>
+      <button class="op" onclick="appendStd('*')">×</button>
+      <button onclick="appendStd('4')">4</button>
+      <button onclick="appendStd('5')">5</button>
+      <button onclick="appendStd('6')">6</button>
+      <button class="op" onclick="appendStd('-')">−</button>
+      <button onclick="appendStd('1')">1</button>
+      <button onclick="appendStd('2')">2</button>
+      <button onclick="appendStd('3')">3</button>
+      <button class="op" onclick="appendStd('+')">+</button>
+      <button onclick="appendStd('0')">0</button>
+      <button onclick="appendStd('.')">.</button>
+      <button class="op" onclick="backspaceStd()">⌫</button>
+      <button class="eq" onclick="evalStd()">=</button>
+    </div>
+  </div>
+
+  <!-- 2. PERCENTAGE CALCULATOR -->
+  <div id="pct" class="calc-card">
+    <h2>Percentage Calculator</h2>
+    <p class="calc-desc">Calculate what X% of Y is, or find percentage increase/decrease.</p>
+    <div class="grid-2">
+      <div class="field">
+        <label>Percentage (%)</label>
+        <input type="number" id="pctRate" placeholder="e.g. 20" />
+      </div>
+      <div class="field">
+        <label>Total Value</label>
+        <input type="number" id="pctTotal" placeholder="e.g. 450" />
+      </div>
+    </div>
+    <button class="btn-primary" onclick="calcPercentage()">Calculate Percentage</button>
+    <div id="pctResult" class="result-box">Result will appear here.</div>
+  </div>
+
+  <!-- 3. BMI CALCULATOR -->
+  <div id="bmi" class="calc-card">
+    <h2>BMI (Body Mass Index) Calculator</h2>
+    <p class="calc-desc">Check your Body Mass Index category using metric units (cm and kg).</p>
+    <div class="grid-2">
+      <div class="field">
+        <label>Height (cm)</label>
+        <input type="number" id="bmiHeight" placeholder="e.g. 175" />
+      </div>
+      <div class="field">
+        <label>Weight (kg)</label>
+        <input type="number" id="bmiWeight" placeholder="e.g. 72" />
+      </div>
+    </div>
+    <button class="btn-primary" onclick="calcBMI()">Calculate BMI</button>
+    <div id="bmiResult" class="result-box">Enter height and weight to see your BMI.</div>
+  </div>
+
+  <!-- 4. LOAN EMI CALCULATOR -->
+  <div id="loan" class="calc-card">
+    <h2>Loan & Monthly Payment (EMI) Calculator</h2>
+    <p class="calc-desc">Estimate monthly loan installments, total interest, and total repayment.</p>
+    <div class="grid-2">
+      <div class="field">
+        <label>Loan Amount ($)</label>
+        <input type="number" id="loanAmt" placeholder="e.g. 10000" />
+      </div>
+      <div class="field">
+        <label>Annual Interest Rate (%)</label>
+        <input type="number" step="0.01" id="loanRate" placeholder="e.g. 6.5" />
+      </div>
+      <div class="field">
+        <label>Loan Term (Months)</label>
+        <input type="number" id="loanMonths" placeholder="e.g. 36" />
+      </div>
+    </div>
+    <button class="btn-primary" onclick="calcLoan()">Calculate Monthly Payment</button>
+    <div id="loanResult" class="result-box">Enter loan details to estimate monthly payments.</div>
+  </div>
+
+  <!-- 5. AGE CALCULATOR -->
+  <div id="age" class="calc-card">
+    <h2>Exact Age Calculator</h2>
+    <p class="calc-desc">Find your exact age in years, months, and days from your birth date.</p>
+    <div class="field">
+      <label>Date of Birth</label>
+      <input type="date" id="birthDate" />
+    </div>
+    <button class="btn-primary" onclick="calcAge()">Calculate Exact Age</button>
+    <div id="ageResult" class="result-box">Select your date of birth above.</div>
+  </div>
+
+  <!-- 6. DATE DIFFERENCE CALCULATOR -->
+  <div id="date" class="calc-card">
+    <h2>Date Difference Calculator</h2>
+    <p class="calc-desc">Count the exact number of days and weeks between two dates.</p>
+    <div class="grid-2">
+      <div class="field">
+        <label>Start Date</label>
+        <input type="date" id="startDate" />
+      </div>
+      <div class="field">
+        <label>End Date</label>
+        <input type="date" id="endDate" />
+      </div>
+    </div>
+    <button class="btn-primary" onclick="calcDateDiff()">Calculate Days Between</button>
+    <div id="dateResult" class="result-box">Choose start and end dates to calculate duration.</div>
+  </div>
+
+  <!-- 7. DISCOUNT CALCULATOR -->
+  <div id="disc" class="calc-card">
+    <h2>Discount & Savings Calculator</h2>
+    <p class="calc-desc">Calculate final sale price and total savings after a percentage discount.</p>
+    <div class="grid-2">
+      <div class="field">
+        <label>Original Price ($)</label>
+        <input type="number" id="origPrice" placeholder="e.g. 120" />
+      </div>
+      <div class="field">
+        <label>Discount (%)</label>
+        <input type="number" id="discPct" placeholder="e.g. 25" />
+      </div>
+    </div>
+    <button class="btn-primary" onclick="calcDiscount()">Calculate Final Price</button>
+    <div id="discResult" class="result-box">Enter original price and discount rate.</div>
+  </div>
+
+  <!-- ADSTERRA BOTTOM SLOT -->
+  <div class="ad-slot">
+    <!-- Paste your Adsterra Native / Banner Script Here -->
+    Advertisement Space
+  </div>
+
+  <!-- SEO CONTENT BLOCK FOR SEARCH ENGINES -->
+  <section class="seo-info">
+    <h3>Why Use SmartCalc Hub?</h3>
+    <p>SmartCalc Hub brings together essential everyday calculators in a single fast-loading web app. Whether you need to compute percentages for shopping discounts, check your Body Mass Index (BMI), estimate monthly loan payments, or count exact days between two calendar dates, all tools run instantly in your browser without registration.</p>
+    <p>All calculations happen locally on your device for instant speed and privacy. Bookmark this page for quick access on desktop or mobile whenever you need reliable numbers.</p>
+  </section>
+
+  <footer>
+    <p>© 2026 SmartCalc Hub. All rights reserved.</p>
+    <p style="margin-top:6px;">
+      More Tools:
+      <a href="https://yilinkacincigunu.vercel.app/" target="_blank" rel="noopener">Day of Year (TR)</a> |
+      <a href="https://is-gunu-hesaplayici.vercel.app/" target="_blank" rel="noopener">Business Days Calculator (TR)</a>
+    </p>
+  </footer>
+</div>
+
+<script>
+  function openTab(id, btn) {
+    document.querySelectorAll('.calc-card').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Standard Calc
+  let stdExpr = "";
+  function appendStd(val) {
+    stdExpr += val;
+    document.getElementById('stdScreen').value = stdExpr;
+  }
+  function clearStd() {
+    stdExpr = "";
+    document.getElementById('stdScreen').value = "0";
+  }
+  function backspaceStd() {
+    stdExpr = stdExpr.slice(0, -1);
+    document.getElementById('stdScreen').value = stdExpr || "0";
+  }
+  function evalStd() {
+    try {
+      if (!/^[0-9+\-*/().\s]+$/.test(stdExpr)) throw new Error("Invalid");
+      const res = Function('"use strict";return (' + stdExpr + ')')();
+      stdExpr = String(Number(res.toFixed(8)));
+      document.getElementById('stdScreen').value = stdExpr;
+    } catch {
+      document.getElementById('stdScreen').value = "Error";
+      stdExpr = "";
+    }
+  }
+
+  // Percentage
+  function calcPercentage() {
+    const r = parseFloat(document.getElementById('pctRate').value);
+    const t = parseFloat(document.getElementById('pctTotal').value);
+    if (isNaN(r) || isNaN(t)) return alert("Please enter valid numbers.");
+    const ans = (r / 100) * t;
+    document.getElementById('pctResult').innerText = `${r}% of ${t} = ${ans.toLocaleString(undefined, {maximumFractionDigits: 4})}`;
+  }
+
+  // BMI
+  function calcBMI() {
+    const h = parseFloat(document.getElementById('bmiHeight').value) / 100;
+    const w = parseFloat(document.getElementById('bmiWeight').value);
+    if (!h || !w || h <= 0 || w <= 0) return alert("Please enter valid height and weight.");
+    const bmi = w / (h * h);
+    let cat = "Normal weight";
+    if (bmi < 18.5) cat = "Underweight";
+    else if (bmi >= 25 && bmi < 30) cat = "Overweight";
+    else if (bmi >= 30) cat = "Obesity";
+    document.getElementById('bmiResult').innerText = `Your BMI is ${bmi.toFixed(1)} (${cat})`;
+  }
+
+  // Loan EMI
+  function calcLoan() {
+    const p = parseFloat(document.getElementById('loanAmt').value);
+    const annualRate = parseFloat(document.getElementById('loanRate').value);
+    const n = parseInt(document.getElementById('loanMonths').value);
+    if (!p || isNaN(annualRate) || !n || p <= 0 || n <= 0) return alert("Please fill all loan fields.");
+    const r = (annualRate / 100) / 12;
+    const emi = r === 0 ? p / n : (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    const totalPay = emi * n;
+    const totalInt = totalPay - p;
+    document.getElementById('loanResult').innerText =
+      `Monthly Payment: $${emi.toFixed(2)} | Total Interest: $${totalInt.toFixed(2)} | Total Payment: $${totalPay.toFixed(2)}`;
+  }
+
+  // Age
+  function calcAge() {
+    const bVal = document.getElementById('birthDate').value;
+    if (!bVal) return alert("Please select your birth date.");
+    const dob = new Date(bVal);
+    const today = new Date();
+    if (dob > today) return alert("Birth date cannot be in the future.");
+    let years = today.getFullYear() - dob.getFullYear();
+    let months = today.getMonth() - dob.getMonth();
+    let days = today.getDate() - dob.getDate();
+    if (days < 0) {
+      months--;
+      days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+    }
+    if (months < 0) {
+      years--;
+      months += 12;
+    }
+    document.getElementById('ageResult').innerText = `Exact Age: ${years} years, ${months} months, and ${days} days`;
+  }
+
+  // Date Diff
+  function calcDateDiff() {
+    const s = document.getElementById('startDate').value;
+    const e = document.getElementById('endDate').value;
+    if (!s || !e) return alert("Please select both dates.");
+    const diffMs = Math.abs(new Date(e) - new Date(s));
+    const days = Math.round(diffMs / (1000 * 60 * 60 * 24));
+    const weeks = (days / 7).toFixed(1);
+    document.getElementById('dateResult').innerText = `Difference: ${days} days (${weeks} weeks)`;
+  }
+
+  // Discount
+  function calcDiscount() {
+    const price = parseFloat(document.getElementById('origPrice').value);
+    const disc = parseFloat(document.getElementById('discPct').value);
+    if (isNaN(price) || isNaN(disc) || price < 0 || disc < 0) return alert("Enter valid price and discount.");
+    const saved = (price * disc) / 100;
+    const finalPrice = price - saved;
+    document.getElementById('discResult').innerText = `Final Price: $${finalPrice.toFixed(2)} (You save $${saved.toFixed(2)})`;
+  }
+</script>
+</body>
+      </html>
+        
